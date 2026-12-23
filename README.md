@@ -121,6 +121,37 @@ Or use **Fantasque Sans Nerd Font R3BL** for both editor and terminal:
 
 ---
 
+## Web Font Bundles & Zero-Flicker CSS Tooling
+
+In addition to the desktop `.ttf` archives, the
+[`latest` GitHub Release](https://github.com/r3bl-org/r3bl-patched-fonts/releases/latest)
+publishes pre-optimized `.woff2` web font bundles and our deterministic subset/CSS
+builder:
+
+| Release Asset                                                                                                      | Contents                                                                                                                                                                                                                             |
+| :----------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FantasqueSansNerdFontR3BL-web.zip`                                                                                | 4 Standard weights (`Regular`, `Bold`, `Italic`, `BoldItalic`) — `full/*.woff2` + Full Dev/Terminal `subset/*.woff2` + `manifest.json` + OFL licenses                                                                                |
+| `JuliaNerdFontR3BL-web.zip`                                                                                        | 6 Standard weights (`Regular`, `Medium`, `SemiBold`, `Bold`, `Italic`, `BoldItalic`) — `full/*.woff2` + `subset/*.woff2` + `manifest.json` + OFL licenses                                                                            |
+| `DepartureMonoNerdFont-web.zip`                                                                                    | `DepartureMonoNerdFont-Regular.woff2` (`full/` + `subset/` + `manifest.json` + OFL licenses)                                                                                                                                         |
+| `IosevkaTerm-web.zip`                                                                                              | 5 web weights (`Regular`, `Medium`, `Bold`, `Italic`, `BoldItalic`) — `full/*.woff2` + `subset/*.woff2` + `manifest.json` + OFL license                                                                                              |
+| [`build-web-fonts.py`](https://github.com/r3bl-org/r3bl-patched-fonts/releases/latest/download/build-web-fonts.py) | Standalone deterministic subsetter, zero-flicker inline base64 CSS generator (with strictly disjoint external `unicode-range` fallback), and `<0.5s` missing-glyph verifier (`--pull`, `--build`, `--verify [--strict]`, `--report`) |
+
+### Regenerating Site Web-Font CSS on Any Machine
+
+Static sites (such as `r3bl.com` and `developerlife.com`) commit their generated CSS and
+`.woff2` fallbacks statically, so normal content edits require no font build step. To
+refresh fonts or verify glyph coverage on any machine with `python3`, `fontTools`, and
+`woff2`:
+
+```bash
+curl -fsSL https://github.com/r3bl-org/r3bl-patched-fonts/releases/latest/download/build-web-fonts.py -o /tmp/build-web-fonts.py
+python3 /tmp/build-web-fonts.py --verify --strict   # verify committed CSS & site glyphs
+python3 /tmp/build-web-fonts.py --build             # rebuild CSS from committed .woff2 sources
+python3 /tmp/build-web-fonts.py --pull              # pull latest *-web.zip from GitHub Releases & rebuild
+```
+
+---
+
 ## Upstream Credits & Licensing
 
 All distributed font files are licensed under the **SIL Open Font License, Version 1.1
