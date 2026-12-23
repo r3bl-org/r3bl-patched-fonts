@@ -1,0 +1,9 @@
+# Binary font artifacts are published via GitHub Releases, never committed to git
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.zip
+*.tar.gz
+*.tar.zst
+.DS_Store
